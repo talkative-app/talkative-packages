@@ -43,31 +43,8 @@
     "status": {
       "type": "object",
       "properties": {
-        "texts": {
-          "type": "object",
-          "properties": {
-            "en": {
-              "minItems": 1,
-              "type": "array",
-              "items": {
-                "type": "string",
-                "minLength": 1,
-                "maxLength": 48
-              }
-            }
-          },
-          "required": ["en"],
-          "additionalProperties": {
-            "minItems": 1,
-            "type": "array",
-            "items": {
-              "type": "string",
-              "minLength": 1,
-              "maxLength": 48
-            }
-          }
-        },
         "rules": {
+          "minItems": 1,
           "type": "array",
           "items": {
             "type": "object",
@@ -75,7 +52,7 @@
               "when": {
                 "$ref": "#/$defs/__schema0"
               },
-              "texts": {
+              "statuses": {
                 "type": "object",
                 "properties": {
                   "en": {
@@ -100,12 +77,12 @@
                 }
               }
             },
-            "required": ["when", "texts"],
+            "required": ["statuses"],
             "additionalProperties": false
           }
         }
       },
-      "required": ["texts"],
+      "required": ["rules"],
       "additionalProperties": false
     }
   },

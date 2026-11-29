@@ -5,7 +5,7 @@ import Ajv2020, { type ErrorObject, type ValidateFunction } from 'ajv/dist/2020.
 
 import { SCHEMA_FOLDER } from './package-rules.ts';
 
-export type GameFile = { id: string; processes: Record<string, string[]> };
+export type GameFile = { id: string; processes: Record<string, string[]>; status?: unknown };
 
 export type FeedFolders = { statuses: string; games: string };
 
@@ -60,12 +60,23 @@ export class StatusesFeed {
           (name) =>
             `statuses/${name}.json is not a base status; a game's status lives in its game file.`,
         ),
-      ...files.flatMap(({ file, value }) =>
-        this.#status(this.#bare(value))
-          ? []
-          : (this.#status.errors ?? []).map((error) => this.#describe(file, 'the status', error)),
-      ),
+      ...files.flatMap(({ file, value }) => this.#statusErrors(file, this.#bare(value), '')),
     ];
+  }
+
+  #statusErrors(file: string, status: unknown, at: string): string[] {
+    if (!this.#status(status))
+      return (this.#status.errors ?? []).map((error) =>
+        this.#describe(file, 'the status', {
+          ...error,
+          instancePath: `${at}${error.instancePath}`,
+        }),
+      );
+    const rules: { when?: unknown }[] = Object(status).rules;
+
+    return rules.findIndex(({ when }) => when === undefined) === rules.length - 1
+      ? []
+      : [`${file}: ${at}/rules: the last rule, and only the last, has no when.`];
   }
 
   #gameProblems(folder: string): string[] {
@@ -92,9 +103,12 @@ export class StatusesFeed {
         if (!this.#game(value))
           return (this.#game.errors ?? []).map((error) => this.#describe(file, 'the game', error));
 
-        return value.id === path.basename(file, '.json')
-          ? []
-          : [`${file}: the file is named ${file} but the game id is ${value.id}.`];
+        return [
+          ...(value.id === path.basename(file, '.json')
+            ? []
+            : [`${file}: the file is named ${file} but the game id is ${value.id}.`]),
+          ...(value.status === undefined ? [] : this.#statusErrors(file, value.status, '/status')),
+        ];
       }),
       ...clashes,
     ];

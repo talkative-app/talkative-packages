@@ -25,9 +25,10 @@ apps. The check follows `schema/status.schema.json` and `schema/game.schema.json
 - `games/<id>.json`: a game talkative recognises while it runs: its `name`, its process names per
   system, and optionally a `status` of its own.
 
-A status has `texts` (language → lines, `en` required; other languages fall back to English) and
-optional `rules`. Each rule has a `when` condition and its own `texts`; the first rule that holds
-wins, else the base texts. Everyone in a call sees the same line.
+A status is an ordered list of `rules`. Each rule has a `when` condition and its `statuses`
+(language → lines, `en` required; other languages fall back to English); the first rule that holds
+wins. The last rule, and only the last, has no `when`: it holds whenever none above it does.
+Everyone in a call sees the same line.
 
 | Condition | Holds when                                                                |
 | --------- | ------------------------------------------------------------------------- |
@@ -42,13 +43,13 @@ wins, else the base texts. Everyone in a call sees the same line.
 
 ```json
 {
-  "texts": { "en": ["Mining", "Crafting"] },
   "rules": [
     {
       "when": { "all": [{ "people": { "min": 10 } }, { "time": { "from": 15 } }] },
-      "texts": { "en": ["Server night"] }
+      "statuses": { "en": ["Server night"] }
     },
-    { "when": { "on": "call" }, "texts": { "en": ["Building a base"] } }
+    { "when": { "on": "call" }, "statuses": { "en": ["Building a base"] } },
+    { "statuses": { "en": ["Mining", "Crafting"] } }
   ]
 }
 ```

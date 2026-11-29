@@ -1,10 +1,9 @@
 {
   "$schema": "../schema/status.schema.json",
-  "texts": { "en": ["Hanging out", "Just chilling", "Talking"] },
   "rules": [
     {
       "when": { "people": { "max": 1 } },
-      "texts": {
+      "statuses": {
         "en": [
           "Warming the seat",
           "Sitting pretty",
@@ -20,6 +19,7 @@
           "Main menu music"
         ]
       }
-    }
+    },
+    { "statuses": { "en": ["Hanging out", "Just chilling", "Talking"] } }
   ]
 }
