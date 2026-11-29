@@ -6,20 +6,30 @@
       "statuses": {
         "en": [
           "Warming the seat",
-          "Sitting pretty",
           "First one here",
           "Patiently waiting",
           "Saving a spot",
           "Alone, but cozy",
           "Practicing small talk",
           "Is this thing on?",
-          "Nobody? Cool, cool",
-          "Doodling",
-          "Hello darkness",
-          "Main menu music"
+          "Fashionably early"
         ]
       }
     },
-    { "statuses": { "en": ["Hanging out", "Just chilling", "Talking"] } }
+    {
+      "statuses": {
+        "en": [
+          "TED Talk",
+          "Good vibes only",
+          "Vibin'",
+          "Recording a podcast",
+          "Chillin'",
+          "Doing the thing",
+          "Board meeting",
+          "Sticking to the agenda",
+          "With a beer in hand"
+        ]
+      }
+    }
   ]
 }
