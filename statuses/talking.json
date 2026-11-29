@@ -1,0 +1,25 @@
+{
+  "$schema": "../schema/status.schema.json",
+  "rules": [
+    {
+      "when": { "people": { "max": 1 } },
+      "statuses": {
+        "en": [
+          "Warming the seat",
+          "First one here",
+          "Patiently waiting",
+          "Saving a spot",
+          "Alone, but cozy",
+          "Practicing small talk",
+          "Is this thing on?",
+          "Fashionably early"
+        ]
+      }
+    },
+    {
+      "statuses": {
+        "en": ["Hanging out", "Bing chilling", "Doing the thing"]
+      }
+    }
+  ]
+}
