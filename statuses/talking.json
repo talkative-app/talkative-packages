@@ -18,17 +18,7 @@
     },
     {
       "statuses": {
-        "en": [
-          "TED Talk",
-          "Good vibes only",
-          "Vibin'",
-          "Recording a podcast",
-          "Chillin'",
-          "Doing the thing",
-          "Board meeting",
-          "Sticking to the agenda",
-          "With a beer in hand"
-        ]
+        "en": ["Hanging out", "Bing chilling", "Doing the thing"]
       }
     }
   ]

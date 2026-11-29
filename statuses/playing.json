@@ -3,7 +3,7 @@
   "rules": [
     {
       "when": { "players": { "min": 2 } },
-      "statuses": { "en": ["Gaming"] }
+      "statuses": { "en": ["Playing together"] }
     },
     { "statuses": { "en": ["Playing"] } }
   ]
