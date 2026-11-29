@@ -1,0 +1,25 @@
+{
+  "$schema": "../schema/status.schema.json",
+  "texts": { "en": ["Hanging out", "Just chilling", "Talking"] },
+  "rules": [
+    {
+      "when": { "people": { "max": 1 } },
+      "texts": {
+        "en": [
+          "Warming the seat",
+          "Sitting pretty",
+          "First one here",
+          "Patiently waiting",
+          "Saving a spot",
+          "Alone, but cozy",
+          "Practicing small talk",
+          "Is this thing on?",
+          "Nobody? Cool, cool",
+          "Doodling",
+          "Hello darkness",
+          "Main menu music"
+        ]
+      }
+    }
+  ]
+}

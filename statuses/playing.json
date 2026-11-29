@@ -1,0 +1,10 @@
+{
+  "$schema": "../schema/status.schema.json",
+  "texts": { "en": ["Playing", "In a game", "Gaming"] },
+  "rules": [
+    {
+      "when": { "players": { "min": 2 } },
+      "texts": { "en": ["Playing together", "Teamed up", "In a party"] }
+    }
+  ]
+}

@@ -11,6 +11,7 @@ const ROOT_ENTRIES = new Set([
   'packages',
   'schema',
   'scripts',
+  'statuses',
 ]);
 
 export class RepositoryLayout {
