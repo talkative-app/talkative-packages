@@ -1,0 +1,24 @@
+{
+  "$schema": "../schema/game.schema.json",
+  "id": "pubg",
+  "name": "PUBG: Battlegrounds",
+  "processes": { "darwin": [], "win32": ["TslGame.exe"], "linux": [] },
+  "status": {
+    "rules": [
+      {
+        "statuses": {
+          "en": [
+            "Dropping in",
+            "Chasing chicken",
+            "Following the snake",
+            "Taking you ashore",
+            "Loading textures",
+            "Looting",
+            "Pochinki bound",
+            "Inside the circle"
+          ]
+        }
+      }
+    ]
+  }
+}

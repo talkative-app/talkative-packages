@@ -1,0 +1,28 @@
+{
+  "$schema": "../schema/game.schema.json",
+  "id": "minecraft",
+  "name": "Minecraft",
+  "processes": {
+    "darwin": [],
+    "win32": ["Minecraft.Windows.exe", "MinecraftLauncher.exe", "Minecraft.exe"],
+    "linux": []
+  },
+  "status": {
+    "rules": [
+      {
+        "statuses": {
+          "en": [
+            "Strip mining",
+            "Punching trees",
+            "Taming wolves",
+            "Gathering wood",
+            "Crafting a pickaxe",
+            "Chicken jockey",
+            "Off camera mining",
+            "I am Steve"
+          ]
+        }
+      }
+    ]
+  }
+}

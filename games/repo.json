@@ -1,0 +1,24 @@
+{
+  "$schema": "../schema/game.schema.json",
+  "id": "repo",
+  "name": "R.E.P.O.",
+  "processes": { "darwin": [], "win32": ["REPO.exe"], "linux": [] },
+  "status": {
+    "rules": [
+      {
+        "statuses": {
+          "en": [
+            "Hauling loot",
+            "Extracting",
+            "Hitting quota",
+            "On the shift",
+            "Don't drop it",
+            "Carrying (carefully)",
+            "Saying \"REPO\"",
+            "Pushing the cart"
+          ]
+        }
+      }
+    ]
+  }
+}
