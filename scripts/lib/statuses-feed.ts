@@ -11,6 +11,8 @@ export type FeedFolders = { statuses: string; games: string };
 
 export const BASE_STATUSES = ['playing', 'talking'];
 
+export const EXAMPLE_GAME = 'example';
+
 export const FEED_FOLDERS: FeedFolders = {
   statuses: path.resolve(import.meta.dirname, '../../statuses'),
   games: path.resolve(import.meta.dirname, '../../games'),
@@ -42,7 +44,9 @@ export class StatusesFeed {
           this.#bare(value),
         ]),
       ),
-      games: this.#read(folders.games).map(({ value }) => this.#bare(value)),
+      games: this.#read(folders.games)
+        .filter(({ file }) => file !== `${EXAMPLE_GAME}.json`)
+        .map(({ value }) => this.#bare(value)),
     };
   }
 
