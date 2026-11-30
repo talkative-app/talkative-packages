@@ -518,80 +518,8 @@
       "selector": "svg.tabler-icon-brand-apple"
     },
     {
-      "name": "brand-bandcamp",
-      "selector": "svg.tabler-icon-brand-bandcamp"
-    },
-    {
-      "name": "brand-bluesky",
-      "selector": "svg.tabler-icon-brand-bluesky"
-    },
-    {
-      "name": "brand-facebook",
-      "selector": "svg.tabler-icon-brand-facebook"
-    },
-    {
-      "name": "brand-github",
-      "selector": "svg.tabler-icon-brand-github"
-    },
-    {
-      "name": "brand-gitlab",
-      "selector": "svg.tabler-icon-brand-gitlab"
-    },
-    {
-      "name": "brand-instagram",
-      "selector": "svg.tabler-icon-brand-instagram"
-    },
-    {
-      "name": "brand-kick",
-      "selector": "svg.tabler-icon-brand-kick"
-    },
-    {
-      "name": "brand-linkedin",
-      "selector": "svg.tabler-icon-brand-linkedin"
-    },
-    {
-      "name": "brand-patreon",
-      "selector": "svg.tabler-icon-brand-patreon"
-    },
-    {
-      "name": "brand-reddit",
-      "selector": "svg.tabler-icon-brand-reddit"
-    },
-    {
-      "name": "brand-soundcloud",
-      "selector": "svg.tabler-icon-brand-soundcloud"
-    },
-    {
-      "name": "brand-spotify",
-      "selector": "svg.tabler-icon-brand-spotify"
-    },
-    {
-      "name": "brand-steam",
-      "selector": "svg.tabler-icon-brand-steam"
-    },
-    {
-      "name": "brand-threads",
-      "selector": "svg.tabler-icon-brand-threads"
-    },
-    {
-      "name": "brand-tiktok",
-      "selector": "svg.tabler-icon-brand-tiktok"
-    },
-    {
-      "name": "brand-twitch",
-      "selector": "svg.tabler-icon-brand-twitch"
-    },
-    {
       "name": "brand-windows",
       "selector": "svg.tabler-icon-brand-windows"
-    },
-    {
-      "name": "brand-x",
-      "selector": "svg.tabler-icon-brand-x"
-    },
-    {
-      "name": "brand-youtube",
-      "selector": "svg.tabler-icon-brand-youtube"
     },
     {
       "name": "broadcast",
@@ -628,6 +556,10 @@
     {
       "name": "calendar-x",
       "selector": "svg.tabler-icon-calendar-x"
+    },
+    {
+      "name": "campfire",
+      "selector": "svg.tabler-icon-campfire"
     },
     {
       "name": "car",
@@ -694,12 +626,20 @@
       "selector": "svg.tabler-icon-device-desktop"
     },
     {
+      "name": "device-gamepad-2",
+      "selector": "svg.tabler-icon-device-gamepad-2"
+    },
+    {
       "name": "device-mobile",
       "selector": "svg.tabler-icon-device-mobile"
     },
     {
       "name": "device-mobile-filled",
       "selector": "svg.tabler-icon-device-mobile-filled"
+    },
+    {
+      "name": "devices",
+      "selector": "svg.tabler-icon-devices"
     },
     {
       "name": "door-exit",
@@ -842,12 +782,24 @@
       "selector": "svg.tabler-icon-loader-2"
     },
     {
+      "name": "lock",
+      "selector": "svg.tabler-icon-lock"
+    },
+    {
+      "name": "lock-filled",
+      "selector": "svg.tabler-icon-lock-filled"
+    },
+    {
       "name": "logout",
       "selector": "svg.tabler-icon-logout"
     },
     {
       "name": "maximize",
       "selector": "svg.tabler-icon-maximize"
+    },
+    {
+      "name": "message",
+      "selector": "svg.tabler-icon-message"
     },
     {
       "name": "message-circle",
@@ -1018,6 +970,10 @@
       "selector": "svg.tabler-icon-screen-share"
     },
     {
+      "name": "script",
+      "selector": "svg.tabler-icon-script"
+    },
+    {
       "name": "search",
       "selector": "svg.tabler-icon-search"
     },
@@ -1036,6 +992,10 @@
     {
       "name": "shield",
       "selector": "svg.tabler-icon-shield"
+    },
+    {
+      "name": "shield-check",
+      "selector": "svg.tabler-icon-shield-check"
     },
     {
       "name": "square-rounded",
@@ -1070,8 +1030,16 @@
       "selector": "svg.tabler-icon-trophy"
     },
     {
+      "name": "upload",
+      "selector": "svg.tabler-icon-upload"
+    },
+    {
       "name": "user",
       "selector": "svg.tabler-icon-user"
+    },
+    {
+      "name": "user-check",
+      "selector": "svg.tabler-icon-user-check"
     },
     {
       "name": "user-circle",

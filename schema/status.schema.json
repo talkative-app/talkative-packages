@@ -24,7 +24,9 @@
                 }
               }
             },
-            "required": ["en"],
+            "required": [
+              "en"
+            ],
             "additionalProperties": {
               "minItems": 1,
               "type": "array",
@@ -36,12 +38,16 @@
             }
           }
         },
-        "required": ["statuses"],
+        "required": [
+          "statuses"
+        ],
         "additionalProperties": false
       }
     }
   },
-  "required": ["rules"],
+  "required": [
+    "rules"
+  ],
   "additionalProperties": false,
   "$defs": {
     "__schema0": {
@@ -64,7 +70,9 @@
               "additionalProperties": false
             }
           },
-          "required": ["time"],
+          "required": [
+            "time"
+          ],
           "additionalProperties": false
         },
         {
@@ -87,7 +95,9 @@
               "additionalProperties": false
             }
           },
-          "required": ["people"],
+          "required": [
+            "people"
+          ],
           "additionalProperties": false
         },
         {
@@ -110,7 +120,9 @@
               "additionalProperties": false
             }
           },
-          "required": ["players"],
+          "required": [
+            "players"
+          ],
           "additionalProperties": false
         },
         {
@@ -127,7 +139,9 @@
               ]
             }
           },
-          "required": ["trigger"],
+          "required": [
+            "trigger"
+          ],
           "additionalProperties": false
         },
         {
@@ -135,10 +149,15 @@
           "properties": {
             "on": {
               "type": "string",
-              "enum": ["person", "call"]
+              "enum": [
+                "person",
+                "call"
+              ]
             }
           },
-          "required": ["on"],
+          "required": [
+            "on"
+          ],
           "additionalProperties": false
         },
         {
@@ -152,7 +171,9 @@
               }
             }
           },
-          "required": ["all"],
+          "required": [
+            "all"
+          ],
           "additionalProperties": false
         },
         {
@@ -166,7 +187,9 @@
               }
             }
           },
-          "required": ["any"],
+          "required": [
+            "any"
+          ],
           "additionalProperties": false
         },
         {
@@ -176,7 +199,9 @@
               "$ref": "#/$defs/__schema0"
             }
           },
-          "required": ["not"],
+          "required": [
+            "not"
+          ],
           "additionalProperties": false
         }
       ]
