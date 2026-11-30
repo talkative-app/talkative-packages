@@ -22,6 +22,8 @@ apps. The check follows `schema/status.schema.json` and `schema/game.schema.json
 
 - `statuses/playing.json`: anyone playing a game that has no status of its own.
 - `statuses/talking.json`: a call where no game is shared (Chilling on screen).
+- `games/example.json`: every condition in one game; checked like any game, never published. Copy
+  it to start a game.
 - `games/<id>.json`: a game talkative recognises while it runs: its `name`, its process names per
   system, and optionally a `status` of its own.
 

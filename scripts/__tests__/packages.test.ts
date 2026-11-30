@@ -227,7 +227,7 @@ describe('pull requests', () => {
       pullRequestScope.problems(['scripts/check.ts', 'packages/example/cover.png']),
       [],
     );
-    assert.equal(pullRequestScope.packageOf(['scripts/check.ts', 'packages/doe/cover.png']), null);
+    assert.equal(pullRequestScope.subjectOf(['scripts/check.ts', 'packages/doe/cover.png']), null);
     assert.match(
       pullRequestScope.problems(['packages/doe/manifest.json', 'packages/jane/manifest.json'])[0] ??
         '',
@@ -239,9 +239,38 @@ describe('pull requests', () => {
     );
   });
 
+  it('A game pull request changes one game file and nothing else', () => {
+    assert.deepEqual(pullRequestScope.subjectOf(['games/doe-arena.json']), {
+      kind: 'game',
+      id: 'doe-arena',
+    });
+    assert.deepEqual(pullRequestScope.problems(['games/doe-arena.json']), []);
+    assert.match(
+      pullRequestScope.problems(['games/doe-arena.json', 'games/jane-arena.json'])[0] ?? '',
+      /one game; this one changes doe-arena, jane-arena/,
+    );
+    assert.match(
+      pullRequestScope.problems(['games/doe-arena.json', 'statuses/playing.json'])[0] ?? '',
+      /statuses\/playing\.json is outside games\/doe-arena\.json/,
+    );
+    assert.equal(pullRequestScope.subjectOf(['scripts/check.ts', 'games/doe-arena.json']), null);
+  });
+
+  it('A game pull request is titled add-game or update-game with its id', () => {
+    const added = { kind: 'game', id: 'doe-arena', added: true } as const;
+    const changed = { kind: 'game', id: 'doe-arena', added: false } as const;
+    assert.equal(pullRequestTitle.problem('add-game: doe-arena', added), null);
+    assert.match(pullRequestTitle.problem('feat: doe arena', added) ?? '', /"add-game: doe-arena"/);
+    assert.equal(pullRequestTitle.problem('update-game: doe-arena', changed), null);
+    assert.match(
+      pullRequestTitle.problem('add-game: doe-arena', changed) ?? '',
+      /"update-game: doe-arena"/,
+    );
+  });
+
   it('A package pull request is titled add-package or update-package with its id and version', () => {
-    const fresh = { id: 'doe', before: null, after: '1.0.0' };
-    const update = { id: 'doe', before: '1.0.0', after: '1.0.1' };
+    const fresh = { kind: 'package', id: 'doe', before: null, after: '1.0.0' } as const;
+    const update = { kind: 'package', id: 'doe', before: '1.0.0', after: '1.0.1' } as const;
     assert.equal(pullRequestTitle.problem('add-package: doe 1.0.0', fresh), null);
     assert.match(
       pullRequestTitle.problem('feat: doe 1.0.0', fresh) ?? '',

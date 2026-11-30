@@ -32,6 +32,16 @@ export class GitHistory {
     return this.#git(['ls-files']).split('\n').filter(Boolean);
   }
 
+  existsAt(ref: string, file: string): boolean {
+    try {
+      this.#git(['cat-file', '-e', `${ref}:${file}`]);
+
+      return true;
+    } catch {
+      return false;
+    }
+  }
+
   versionAt(ref: string, id: string): string | null {
     try {
       const manifest: unknown = JSON.parse(

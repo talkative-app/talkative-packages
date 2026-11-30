@@ -112,12 +112,15 @@ describe('statuses', () => {
     );
   });
 
-  it('The feed joins the base statuses and every game without their editor schema links', () => {
+  it('The feed joins the base statuses and every game but the example without their editor schema links', () => {
     const schema = { $schema: '../schema/status.schema.json' };
     const built = feed.build(
       folders(
         { 'playing.json': { ...schema, ...playing }, 'talking.json': talking },
-        { 'doe-arena.json': { $schema: '../schema/game.schema.json', ...game } },
+        {
+          'doe-arena.json': { $schema: '../schema/game.schema.json', ...game },
+          'example.json': { ...game, id: 'example' },
+        },
       ),
     );
     assert.deepEqual(built, { statuses: { playing, talking }, games: [game] });

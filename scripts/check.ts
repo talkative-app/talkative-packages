@@ -5,8 +5,8 @@ import { StatusesFeed } from './lib/statuses-feed.ts';
 import { gitHistory } from './lib/git-history.ts';
 import { PackageChecker } from './lib/package-checker.ts';
 import { PackageRules } from './lib/package-rules.ts';
-import { pullRequestScope } from './lib/pull-request-scope.ts';
-import { pullRequestTitle } from './lib/pull-request-title.ts';
+import { pullRequestScope, type ScopedSubject } from './lib/pull-request-scope.ts';
+import { pullRequestTitle, type PullRequestSubject } from './lib/pull-request-title.ts';
 import { repositoryLayout } from './lib/repository-layout.ts';
 import { versionBump } from './lib/version-bump.ts';
 
@@ -30,20 +30,23 @@ const packageReport = ids.map((id) => {
   return { id, problems: bump === null ? problems : [...problems, bump] };
 });
 
+const describe = ({ kind, id }: ScopedSubject, base: string): PullRequestSubject =>
+  kind === 'game'
+    ? { kind, id, added: !gitHistory.existsAt(base, `games/${id}.json`) }
+    : {
+        kind,
+        id,
+        before: gitHistory.versionAt(base, id),
+        after: gitHistory.versionAt('HEAD', id) ?? '0.0.0',
+      };
+
 const pullRequestProblems = (): string[] => {
   if (base === undefined || title === undefined) return [];
 
   const files = gitHistory.changedFiles(base);
-  const id = pullRequestScope.packageOf(files);
-  const change =
-    id === null
-      ? null
-      : {
-          id,
-          before: gitHistory.versionAt(base, id),
-          after: gitHistory.versionAt('HEAD', id) ?? '0.0.0',
-        };
-  const titleProblem = pullRequestTitle.problem(title.trim(), change);
+  const scoped = pullRequestScope.subjectOf(files);
+  const subject = scoped === null ? null : describe(scoped, base);
+  const titleProblem = pullRequestTitle.problem(title.trim(), subject);
 
   return [...pullRequestScope.problems(files), ...(titleProblem === null ? [] : [titleProblem])];
 };

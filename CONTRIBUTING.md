@@ -25,6 +25,12 @@ Thank you for adding to the official repository. A package is a theme, a sound p
 Raise its `version` in `manifest.json`; the check refuses a change without one: the patch number
 for a fix, the minor or major number for something new.
 
+## A game
+
+Copy `games/example.json` to `games/<id>.json`, set its `id`, `name` and process names, and keep
+the rules you need. Open a pull request titled `add-game: <id>`, and `update-game: <id>` for a
+change later.
+
 ## Maintainers
 
 `maintainers` in `manifest.json` lists the GitHub logins that look after a package. Once its
@@ -41,11 +47,13 @@ The pull request title becomes the commit on `main`, and the check holds it to t
 | ------------------------------- | ------------------------------------------------------------------------------- |
 | A new package                   | `add-package: <id> <version>`                                                   |
 | A new version of a package      | `update-package: <id> <version>`                                                |
+| A new game                      | `add-game: <id>`                                                                |
+| A change to a game              | `update-game: <id>`                                                             |
 | Rules, scripts, workflows, docs | `feat:`, `fix:`, `docs:`, `chore:`, `ci:`, `refactor:` or `test:` and a summary |
 
 A package pull request changes only `packages/<id>/`, one package at a time. Every file of a
 package lives in `packages/<id>/`; a file anywhere else outside the repository's own folders fails
-the check.
+the check. A game pull request likewise changes only `games/<id>.json`, one game at a time.
 
 ## Before you open the pull request
 

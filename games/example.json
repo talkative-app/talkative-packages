@@ -1,0 +1,37 @@
+{
+  "$schema": "../schema/game.schema.json",
+  "id": "example",
+  "name": "Example Game",
+  "processes": {
+    "darwin": ["<app name>"],
+    "win32": ["<executable name>.exe"],
+    "linux": ["<binary name>"]
+  },
+  "status": {
+    "rules": [
+      {
+        "when": { "trigger": "league.stomping" },
+        "statuses": { "en": ["On a streak"] }
+      },
+      {
+        "when": { "all": [{ "players": { "min": 2 } }, { "on": "call" }] },
+        "statuses": { "en": ["Playing together", "Teaming up"] }
+      },
+      {
+        "when": { "all": [{ "people": { "min": 4 } }, { "time": { "from": 60, "to": 180 } }] },
+        "statuses": { "en": ["Party night"] }
+      },
+      {
+        "when": { "time": { "from": 180 } },
+        "statuses": { "en": ["One more round"] }
+      },
+      {
+        "when": { "on": "person" },
+        "statuses": { "en": ["Solo queue"] }
+      },
+      {
+        "statuses": { "en": ["Playing", "In a match"] }
+      }
+    ]
+  }
+}
