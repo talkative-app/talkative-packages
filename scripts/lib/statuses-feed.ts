@@ -5,7 +5,11 @@ import Ajv2020, { type ErrorObject, type ValidateFunction } from 'ajv/dist/2020.
 
 import { SCHEMA_FOLDER } from './package-rules.ts';
 
-export type GameFile = { id: string; processes: Record<string, string[]>; status?: unknown };
+export type GameFile = {
+  name: string;
+  processes?: Partial<Record<string, string[]>>;
+  status: unknown;
+};
 
 export type FeedFolders = { statuses: string; games: string };
 
@@ -84,38 +88,33 @@ export class StatusesFeed {
   }
 
   #gameProblems(folder: string): string[] {
-    const games = this.#read(folder);
     const owners = new Map<string, string>();
-    const clashes = games.flatMap(({ file, value }) => {
-      if (!this.#game(value)) return [];
+    const processOwners = new Map<string, string>();
 
-      return Object.entries(value.processes).flatMap(([platform, names]) =>
+    return this.#read(folder).flatMap(({ file, value }) => {
+      if (!this.#game(value))
+        return (this.#game.errors ?? []).map((error) => this.#describe(file, 'the game', error));
+      const key = value.name.toLowerCase();
+      const owner = owners.get(key);
+      owners.set(key, owner ?? file);
+      const clashes = Object.entries(value.processes ?? {}).flatMap(([system, names = []]) =>
         names.flatMap((name) => {
-          const key = `${platform}:${name.toLowerCase()}`;
-          const owner = owners.get(key);
-          owners.set(key, owner ?? value.id);
+          const at = `${system}:${name.toLowerCase()}`;
+          const taken = processOwners.get(at);
+          processOwners.set(at, taken ?? file);
 
-          return owner === undefined || owner === value.id
+          return taken === undefined
             ? []
-            : [`${file}: ${name} on ${platform} is already ${owner}'s process.`];
+            : [`${file}: ${name} on ${system} is already a process of ${taken}.`];
         }),
       );
+
+      return [
+        ...(owner === undefined ? [] : [`${file}: ${value.name} is already the game in ${owner}.`]),
+        ...clashes,
+        ...this.#statusErrors(file, value.status, '/status'),
+      ];
     });
-
-    return [
-      ...games.flatMap(({ file, value }) => {
-        if (!this.#game(value))
-          return (this.#game.errors ?? []).map((error) => this.#describe(file, 'the game', error));
-
-        return [
-          ...(value.id === path.basename(file, '.json')
-            ? []
-            : [`${file}: the file is named ${file} but the game id is ${value.id}.`]),
-          ...(value.status === undefined ? [] : this.#statusErrors(file, value.status, '/status')),
-        ];
-      }),
-      ...clashes,
-    ];
   }
 
   #bare(value: unknown): unknown {

@@ -2,12 +2,6 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "type": "object",
   "properties": {
-    "id": {
-      "type": "string",
-      "minLength": 1,
-      "maxLength": 64,
-      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
-    },
     "name": {
       "type": "string",
       "minLength": 1,
@@ -17,32 +11,33 @@
       "type": "object",
       "properties": {
         "darwin": {
+          "maxItems": 16,
           "type": "array",
           "items": {
             "type": "string",
-            "minLength": 1
+            "minLength": 1,
+            "maxLength": 260
           }
         },
         "win32": {
+          "maxItems": 16,
           "type": "array",
           "items": {
             "type": "string",
-            "minLength": 1
+            "minLength": 1,
+            "maxLength": 260
           }
         },
         "linux": {
+          "maxItems": 16,
           "type": "array",
           "items": {
             "type": "string",
-            "minLength": 1
+            "minLength": 1,
+            "maxLength": 260
           }
         }
-      },
-      "required": [
-        "darwin",
-        "win32",
-        "linux"
-      ]
+      }
     },
     "status": {
       "type": "object",
@@ -65,7 +60,8 @@
                     "items": {
                       "type": "string",
                       "minLength": 1,
-                      "maxLength": 48
+                      "maxLength": 48,
+                      "pattern": "^(?:[^{}]|\\{\\{game\\}\\})*$"
                     }
                   }
                 },
@@ -78,7 +74,8 @@
                   "items": {
                     "type": "string",
                     "minLength": 1,
-                    "maxLength": 48
+                    "maxLength": 48,
+                    "pattern": "^(?:[^{}]|\\{\\{game\\}\\})*$"
                   }
                 }
               }
@@ -97,9 +94,8 @@
     }
   },
   "required": [
-    "id",
     "name",
-    "processes"
+    "status"
   ],
   "$defs": {
     "__schema0": {

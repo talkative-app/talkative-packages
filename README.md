@@ -24,8 +24,12 @@ apps. The check follows `schema/status.schema.json` and `schema/game.schema.json
 - `statuses/talking.json`: a call where no game is shared (Chilling on screen).
 - `games/example.json`: every condition in one game; checked like any game, never published. Copy
   it to start a game.
-- `games/<id>.json`: a game talkative recognises while it runs: its `name`, its process names per
-  system, and optionally a `status` of its own.
+- `games/<name>.json`: a game's own lines: its `name`, exactly as its launcher (Steam, Epic, Riot)
+  or the player names it, its `status`, and for a game no launcher finds (Minecraft) its process
+  files per system in `processes` (`win32`, `darwin`, `linux`), written as the system lists them
+  (`Minecraft.Windows.exe`). talkative finds launcher games by itself; a game without a file here
+  reads `playing`. Two files with one name, or one process file on one system in two games, are
+  refused.
 
 A status is an ordered list of `rules`. Each rule has a `when` condition and its `statuses`
 (language → lines, `en` required; other languages fall back to English); the first rule that holds
@@ -55,6 +59,8 @@ Everyone in a call sees the same line.
   ]
 }
 ```
+
+`{{game}}` in a line is the game's name (`Playing {{game}}`); a line holds no other braces.
 
 A person's line reads "<line> in <channel>", so a line never ends in "in". Keep a line short:
 about 16 characters for a person, 18 for a call with a game, 26 without.

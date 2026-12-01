@@ -27,9 +27,10 @@ for a fix, the minor or major number for something new.
 
 ## A game
 
-Copy `games/example.json` to `games/<id>.json`, set its `id`, `name` and process names, and keep
-the rules you need. Open a pull request titled `add-game: <id>`, and `update-game: <id>` for a
-change later.
+Copy `games/example.json` to `games/<name>.json`, set its `name` as the game's launcher shows it,
+list its process files in `processes` when no launcher finds it, and keep the rules you need. Open
+a pull request titled `add-game: <name>` (the file's name), and `update-game: <name>` for a change
+later.
 
 ## Maintainers
 
