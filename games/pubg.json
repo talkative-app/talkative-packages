@@ -1,8 +1,6 @@
 {
   "$schema": "../schema/game.schema.json",
-  "id": "pubg",
   "name": "PUBG: Battlegrounds",
-  "processes": { "darwin": [], "win32": ["TslGame.exe"], "linux": [] },
   "status": {
     "rules": [
       {

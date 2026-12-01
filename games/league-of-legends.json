@@ -1,12 +1,6 @@
 {
   "$schema": "../schema/game.schema.json",
-  "id": "league-of-legends",
   "name": "League of Legends",
-  "processes": {
-    "darwin": ["League of Legends", "LeagueClientUx", "LeagueClient"],
-    "win32": ["League of Legends.exe", "LeagueClientUx.exe", "LeagueClient.exe"],
-    "linux": []
-  },
   "status": {
     "rules": [
       {

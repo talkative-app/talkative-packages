@@ -15,11 +15,7 @@ describe('statuses', () => {
       { statuses: { en: ['Hanging out'] } },
     ],
   };
-  const game = {
-    id: 'doe-arena',
-    name: 'Doe Arena',
-    processes: { darwin: [], win32: ['DoeArena.exe'], linux: [] },
-  };
+  const game = { name: 'Doe Arena', status: playing };
   const folders = (
     statuses: Record<string, unknown>,
     games: Record<string, unknown> = {},
@@ -96,20 +92,21 @@ describe('statuses', () => {
     assert.match(problems, /doe-arena\.json: \/status\/rules: the last rule/);
   });
 
-  it('A file named apart from its id or a process another game owns is refused', () => {
+  it('A game needs a status, and two games with one name are refused', () => {
     const problems = feed
       .problems(
         folders(
           { 'playing.json': playing, 'talking.json': talking },
-          { 'doe.json': game, 'jane-arena.json': { ...game, id: 'jane-arena' } },
+          {
+            'doe.json': game,
+            'doe-again.json': { ...game, name: 'DOE ARENA' },
+            'jane.json': { name: 'Jane Quest' },
+          },
         ),
       )
       .join('\n');
-    assert.match(problems, /doe\.json: the file is named doe\.json but the game id is doe-arena/);
-    assert.match(
-      problems,
-      /jane-arena\.json: DoeArena\.exe on win32 is already doe-arena's process/,
-    );
+    assert.match(problems, /doe\.json: Doe Arena is already the game in doe-again\.json/);
+    assert.match(problems, /jane\.json: the game must have required property 'status'/);
   });
 
   it('The feed joins the base statuses and every game but the example without their editor schema links', () => {
@@ -119,7 +116,7 @@ describe('statuses', () => {
         { 'playing.json': { ...schema, ...playing }, 'talking.json': talking },
         {
           'doe-arena.json': { $schema: '../schema/game.schema.json', ...game },
-          'example.json': { ...game, id: 'example' },
+          'example.json': { ...game, name: 'Example Game' },
         },
       ),
     );

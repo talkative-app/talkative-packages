@@ -1,12 +1,6 @@
 {
   "$schema": "../schema/game.schema.json",
-  "id": "minecraft",
   "name": "Minecraft",
-  "processes": {
-    "darwin": [],
-    "win32": ["Minecraft.Windows.exe", "MinecraftLauncher.exe", "Minecraft.exe"],
-    "linux": []
-  },
   "status": {
     "rules": [
       {

@@ -5,7 +5,7 @@ import Ajv2020, { type ErrorObject, type ValidateFunction } from 'ajv/dist/2020.
 
 import { SCHEMA_FOLDER } from './package-rules.ts';
 
-export type GameFile = { id: string; processes: Record<string, string[]>; status?: unknown };
+export type GameFile = { name: string; status: unknown };
 
 export type FeedFolders = { statuses: string; games: string };
 
@@ -84,38 +84,20 @@ export class StatusesFeed {
   }
 
   #gameProblems(folder: string): string[] {
-    const games = this.#read(folder);
     const owners = new Map<string, string>();
-    const clashes = games.flatMap(({ file, value }) => {
-      if (!this.#game(value)) return [];
 
-      return Object.entries(value.processes).flatMap(([platform, names]) =>
-        names.flatMap((name) => {
-          const key = `${platform}:${name.toLowerCase()}`;
-          const owner = owners.get(key);
-          owners.set(key, owner ?? value.id);
+    return this.#read(folder).flatMap(({ file, value }) => {
+      if (!this.#game(value))
+        return (this.#game.errors ?? []).map((error) => this.#describe(file, 'the game', error));
+      const key = value.name.toLowerCase();
+      const owner = owners.get(key);
+      owners.set(key, owner ?? file);
 
-          return owner === undefined || owner === value.id
-            ? []
-            : [`${file}: ${name} on ${platform} is already ${owner}'s process.`];
-        }),
-      );
+      return [
+        ...(owner === undefined ? [] : [`${file}: ${value.name} is already the game in ${owner}.`]),
+        ...this.#statusErrors(file, value.status, '/status'),
+      ];
     });
-
-    return [
-      ...games.flatMap(({ file, value }) => {
-        if (!this.#game(value))
-          return (this.#game.errors ?? []).map((error) => this.#describe(file, 'the game', error));
-
-        return [
-          ...(value.id === path.basename(file, '.json')
-            ? []
-            : [`${file}: the file is named ${file} but the game id is ${value.id}.`]),
-          ...(value.status === undefined ? [] : this.#statusErrors(file, value.status, '/status')),
-        ];
-      }),
-      ...clashes,
-    ];
   }
 
   #bare(value: unknown): unknown {

@@ -3,8 +3,8 @@
   "rules": [
     {
       "when": { "players": { "min": 2 } },
-      "statuses": { "en": ["Playing together"] }
+      "statuses": { "en": ["Gaming together"] }
     },
-    { "statuses": { "en": ["Playing"] } }
+    { "statuses": { "en": ["Playing the game"] } }
   ]
 }

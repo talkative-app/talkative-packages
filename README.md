@@ -24,8 +24,9 @@ apps. The check follows `schema/status.schema.json` and `schema/game.schema.json
 - `statuses/talking.json`: a call where no game is shared (Chilling on screen).
 - `games/example.json`: every condition in one game; checked like any game, never published. Copy
   it to start a game.
-- `games/<id>.json`: a game talkative recognises while it runs: its `name`, its process names per
-  system, and optionally a `status` of its own.
+- `games/<name>.json`: a game's own lines: its `name`, exactly as its launcher (Steam, Epic, Riot)
+  or the player names it, and its `status`. talkative finds the games by itself; a game without a
+  file here reads `playing`. Two files with one name are refused.
 
 A status is an ordered list of `rules`. Each rule has a `when` condition and its `statuses`
 (language → lines, `en` required; other languages fall back to English); the first rule that holds
