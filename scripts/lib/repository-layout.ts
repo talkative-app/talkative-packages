@@ -6,6 +6,7 @@ const ROOT_ENTRIES = new Set([
   'GUIDE.md',
   'README.md',
   'games',
+  'not-games.json',
   'package-lock.json',
   'package.json',
   'packages',

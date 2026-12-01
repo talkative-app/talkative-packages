@@ -30,6 +30,9 @@ apps. The check follows `schema/status.schema.json` and `schema/game.schema.json
   (`Minecraft.Windows.exe`). talkative finds launcher games by itself; a game without a file here
   reads `playing`. Two files with one name, or one process file on one system in two games, are
   refused.
+- `not-games.json`: apps a launcher installs that are not games (Wallpaper Engine), by the name
+  their launcher gives them. talkative never detects them, and a realm forgets what it held for
+  one. A name listed twice, or also a game in `games/`, is refused.
 
 A status is an ordered list of `rules`. Each rule has a `when` condition and its `statuses`
 (language → lines, `en` required; other languages fall back to English); the first rule that holds

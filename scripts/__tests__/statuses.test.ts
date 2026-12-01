@@ -19,7 +19,8 @@ describe('statuses', () => {
   const folders = (
     statuses: Record<string, unknown>,
     games: Record<string, unknown> = {},
-  ): { statuses: string; games: string } => {
+    notGames: unknown = [],
+  ): { statuses: string; games: string; notGames: string } => {
     const root = mkdtempSync(path.join(tmpdir(), 'statuses-'));
     const write = (folder: string, files: Record<string, unknown>): string => {
       const at = path.join(root, folder);
@@ -31,7 +32,14 @@ describe('statuses', () => {
       return at;
     };
 
-    return { statuses: write('statuses', statuses), games: write('games', games) };
+    const notGamesFile = path.join(root, 'not-games.json');
+    writeFileSync(notGamesFile, JSON.stringify(notGames));
+
+    return {
+      statuses: write('statuses', statuses),
+      games: write('games', games),
+      notGames: notGamesFile,
+    };
   };
 
   it('The statuses and games in the repository pass', () => {
@@ -135,6 +143,19 @@ describe('statuses', () => {
     assert.doesNotMatch(problems, /jane\.json: \/status/);
   });
 
+  it('Not-games are app names, each once and none a game', () => {
+    const base = { 'playing.json': playing, 'talking.json': talking };
+    const problems = feed
+      .problems(
+        folders(base, { 'doe.json': game }, ['Doe Wallpaper', 'doe wallpaper', 'Doe Arena']),
+      )
+      .join('\n');
+    assert.match(problems, /not-games\.json: doe wallpaper is listed twice/);
+    assert.match(problems, /not-games\.json: Doe Arena is a game in games\//);
+    assert.match(feed.problems(folders(base, {}, [''])).join('\n'), /must be a list of app names/);
+    assert.deepEqual(feed.problems(folders(base, {}, ['Doe Wallpaper'])), []);
+  });
+
   it('The feed joins the base statuses and every game but the example without their editor schema links', () => {
     const schema = { $schema: '../schema/status.schema.json' };
     const built = feed.build(
@@ -146,6 +167,6 @@ describe('statuses', () => {
         },
       ),
     );
-    assert.deepEqual(built, { statuses: { playing, talking }, games: [game] });
+    assert.deepEqual(built, { statuses: { playing, talking }, games: [game], notGames: [] });
   });
 });
