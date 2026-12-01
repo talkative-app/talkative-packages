@@ -5,6 +5,6 @@
       "when": { "players": { "min": 2 } },
       "statuses": { "en": ["Gaming together"] }
     },
-    { "statuses": { "en": ["Playing {{game}}"] } }
+    { "statuses": { "en": ["Gaming"] } }
   ]
 }
