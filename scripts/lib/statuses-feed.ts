@@ -11,7 +11,7 @@ export type GameFile = {
   status: unknown;
 };
 
-export type FeedFolders = { statuses: string; games: string };
+export type FeedFolders = { statuses: string; games: string; notGames: string };
 
 export const BASE_STATUSES = ['playing', 'talking'];
 
@@ -20,6 +20,7 @@ export const EXAMPLE_GAME = 'example';
 export const FEED_FOLDERS: FeedFolders = {
   statuses: path.resolve(import.meta.dirname, '../../statuses'),
   games: path.resolve(import.meta.dirname, '../../games'),
+  notGames: path.resolve(import.meta.dirname, '../../not-games.json'),
 };
 
 type FeedFile = { file: string; value: unknown };
@@ -37,10 +38,18 @@ export class StatusesFeed {
   }
 
   problems(folders = FEED_FOLDERS): string[] {
-    return [...this.#statusProblems(folders.statuses), ...this.#gameProblems(folders.games)];
+    return [
+      ...this.#statusProblems(folders.statuses),
+      ...this.#gameProblems(folders.games),
+      ...this.#notGameProblems(folders),
+    ];
   }
 
-  build(folders = FEED_FOLDERS): { statuses: Record<string, unknown>; games: unknown[] } {
+  build(folders = FEED_FOLDERS): {
+    statuses: Record<string, unknown>;
+    games: unknown[];
+    notGames: string[];
+  } {
     return {
       statuses: Object.fromEntries(
         this.#read(folders.statuses).map(({ file, value }) => [
@@ -51,7 +60,36 @@ export class StatusesFeed {
       games: this.#read(folders.games)
         .filter(({ file }) => file !== `${EXAMPLE_GAME}.json`)
         .map(({ value }) => this.#bare(value)),
+      notGames: this.#notGames(folders.notGames),
     };
+  }
+
+  #notGames(file: string): string[] {
+    return existsSync(file) ? JSON.parse(readFileSync(file, 'utf8')) : [];
+  }
+
+  #notGameProblems(folders: FeedFolders): string[] {
+    const names: unknown = this.#notGames(folders.notGames);
+    if (
+      !Array.isArray(names) ||
+      names.some((name) => typeof name !== 'string' || name.trim() === '')
+    )
+      return ['not-games.json must be a list of app names.'];
+    const games = new Set(
+      this.#read(folders.games).map(({ value }) => String(Object(value).name).toLowerCase()),
+    );
+    const seen = new Set<string>();
+
+    return names.flatMap((name: string) => {
+      const key = name.toLowerCase();
+      const twice = seen.has(key);
+      seen.add(key);
+
+      return [
+        ...(twice ? [`not-games.json: ${name} is listed twice.`] : []),
+        ...(games.has(key) ? [`not-games.json: ${name} is a game in games/.`] : []),
+      ];
+    });
   }
 
   #statusProblems(folder: string): string[] {
