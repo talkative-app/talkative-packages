@@ -1,6 +1,9 @@
 {
   "$schema": "../schema/game.schema.json",
   "name": "R.E.P.O.",
+  "processes": {
+    "win32": ["REPO.exe"]
+  },
   "status": {
     "rules": [
       {

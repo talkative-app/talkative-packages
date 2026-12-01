@@ -1,6 +1,11 @@
 {
   "$schema": "../schema/game.schema.json",
   "name": "Example Game",
+  "processes": {
+    "darwin": ["<app name>"],
+    "win32": ["<executable name>.exe"],
+    "linux": ["<binary name>"]
+  },
   "status": {
     "rules": [
       {

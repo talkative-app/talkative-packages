@@ -109,6 +109,32 @@ describe('statuses', () => {
     assert.match(problems, /jane\.json: the game must have required property 'status'/);
   });
 
+  it('A process file names one game per system, and a placeholder other than {{game}} is refused', () => {
+    const problems = feed
+      .problems(
+        folders(
+          { 'playing.json': playing, 'talking.json': talking },
+          {
+            'doe.json': { ...game, processes: { win32: ['Doe.exe'] } },
+            'jane.json': {
+              name: 'Jane Quest',
+              processes: { win32: ['doe.EXE'], darwin: ['Doe.exe'] },
+              status: { rules: [{ statuses: { en: ['Questing in {{game}}'] } }] },
+            },
+            'john.json': {
+              name: 'John Racer',
+              status: { rules: [{ statuses: { en: ['Racing in {{gam}}'] } }] },
+            },
+          },
+        ),
+      )
+      .join('\n');
+    assert.match(problems, /jane\.json: doe\.EXE on win32 is already a process of doe\.json/);
+    assert.doesNotMatch(problems, /darwin/);
+    assert.match(problems, /john\.json: \/status\/rules\/0\/statuses\/en\/0 must match pattern/);
+    assert.doesNotMatch(problems, /jane\.json: \/status/);
+  });
+
   it('The feed joins the base statuses and every game but the example without their editor schema links', () => {
     const schema = { $schema: '../schema/status.schema.json' };
     const built = feed.build(

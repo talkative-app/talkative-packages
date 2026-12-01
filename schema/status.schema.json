@@ -20,7 +20,8 @@
                 "items": {
                   "type": "string",
                   "minLength": 1,
-                  "maxLength": 48
+                  "maxLength": 48,
+                  "pattern": "^(?:[^{}]|\\{\\{game\\}\\})*$"
                 }
               }
             },
@@ -33,7 +34,8 @@
               "items": {
                 "type": "string",
                 "minLength": 1,
-                "maxLength": 48
+                "maxLength": 48,
+                "pattern": "^(?:[^{}]|\\{\\{game\\}\\})*$"
               }
             }
           }

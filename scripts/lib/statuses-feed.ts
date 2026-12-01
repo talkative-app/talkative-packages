@@ -5,7 +5,11 @@ import Ajv2020, { type ErrorObject, type ValidateFunction } from 'ajv/dist/2020.
 
 import { SCHEMA_FOLDER } from './package-rules.ts';
 
-export type GameFile = { name: string; status: unknown };
+export type GameFile = {
+  name: string;
+  processes?: Partial<Record<string, string[]>>;
+  status: unknown;
+};
 
 export type FeedFolders = { statuses: string; games: string };
 
@@ -85,6 +89,7 @@ export class StatusesFeed {
 
   #gameProblems(folder: string): string[] {
     const owners = new Map<string, string>();
+    const processOwners = new Map<string, string>();
 
     return this.#read(folder).flatMap(({ file, value }) => {
       if (!this.#game(value))
@@ -92,9 +97,21 @@ export class StatusesFeed {
       const key = value.name.toLowerCase();
       const owner = owners.get(key);
       owners.set(key, owner ?? file);
+      const clashes = Object.entries(value.processes ?? {}).flatMap(([system, names = []]) =>
+        names.flatMap((name) => {
+          const at = `${system}:${name.toLowerCase()}`;
+          const taken = processOwners.get(at);
+          processOwners.set(at, taken ?? file);
+
+          return taken === undefined
+            ? []
+            : [`${file}: ${name} on ${system} is already a process of ${taken}.`];
+        }),
+      );
 
       return [
         ...(owner === undefined ? [] : [`${file}: ${value.name} is already the game in ${owner}.`]),
+        ...clashes,
         ...this.#statusErrors(file, value.status, '/status'),
       ];
     });
