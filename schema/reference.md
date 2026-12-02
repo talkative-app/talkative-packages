@@ -176,6 +176,7 @@ Replace one as `svg.tabler-icon-microphone > * { display: none }` with a backgro
 | `dots-vertical` | `svg.tabler-icon-dots-vertical` |
 | `download` | `svg.tabler-icon-download` |
 | `edit` | `svg.tabler-icon-edit` |
+| `eraser` | `svg.tabler-icon-eraser` |
 | `external-link` | `svg.tabler-icon-external-link` |
 | `eye` | `svg.tabler-icon-eye` |
 | `eye-off` | `svg.tabler-icon-eye-off` |
@@ -260,6 +261,7 @@ Replace one as `svg.tabler-icon-microphone > * { display: none }` with a backgro
 | `settings` | `svg.tabler-icon-settings` |
 | `shield` | `svg.tabler-icon-shield` |
 | `shield-check` | `svg.tabler-icon-shield-check` |
+| `sparkles` | `svg.tabler-icon-sparkles` |
 | `square-rounded` | `svg.tabler-icon-square-rounded` |
 | `star` | `svg.tabler-icon-star` |
 | `star-filled` | `svg.tabler-icon-star-filled` |
@@ -282,6 +284,7 @@ Replace one as `svg.tabler-icon-microphone > * { display: none }` with a backgro
 | `volume-2` | `svg.tabler-icon-volume-2` |
 | `volume-3` | `svg.tabler-icon-volume-3` |
 | `volume-off` | `svg.tabler-icon-volume-off` |
+| `wand` | `svg.tabler-icon-wand` |
 | `world` | `svg.tabler-icon-world` |
 | `x` | `svg.tabler-icon-x` |
 | `zoom-in` | `svg.tabler-icon-zoom-in` |

@@ -662,6 +662,10 @@
       "selector": "svg.tabler-icon-edit"
     },
     {
+      "name": "eraser",
+      "selector": "svg.tabler-icon-eraser"
+    },
+    {
       "name": "external-link",
       "selector": "svg.tabler-icon-external-link"
     },
@@ -998,6 +1002,10 @@
       "selector": "svg.tabler-icon-shield-check"
     },
     {
+      "name": "sparkles",
+      "selector": "svg.tabler-icon-sparkles"
+    },
+    {
       "name": "square-rounded",
       "selector": "svg.tabler-icon-square-rounded"
     },
@@ -1084,6 +1092,10 @@
     {
       "name": "volume-off",
       "selector": "svg.tabler-icon-volume-off"
+    },
+    {
+      "name": "wand",
+      "selector": "svg.tabler-icon-wand"
     },
     {
       "name": "world",
