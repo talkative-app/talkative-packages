@@ -1,0 +1,16 @@
+{
+  "$schema": "../schema/game.schema.json",
+  "name": "Genshin Impact",
+  "processes": {
+    "win32": ["GenshinImpact.exe", "YuanShen.exe"]
+  },
+  "status": {
+    "rules": [
+      {
+        "when": { "players": { "min": 2 } },
+        "statuses": { "en": ["Gaming together"] }
+      },
+      { "statuses": { "en": ["Playing {{game}}"] } }
+    ]
+  }
+}
