@@ -239,21 +239,25 @@ describe('pull requests', () => {
     );
   });
 
-  it('A game pull request changes one game file and nothing else', () => {
-    assert.deepEqual(pullRequestScope.subjectOf(['games/doe-arena.json']), {
+  it('A game pull request changes one game in games.json and nothing else', () => {
+    assert.deepEqual(pullRequestScope.subjectOf(['games.json'], ['doe-arena']), {
       kind: 'game',
       id: 'doe-arena',
     });
-    assert.deepEqual(pullRequestScope.problems(['games/doe-arena.json']), []);
+    assert.deepEqual(pullRequestScope.problems(['games.json'], ['doe-arena']), []);
     assert.match(
-      pullRequestScope.problems(['games/doe-arena.json', 'games/jane-arena.json'])[0] ?? '',
+      pullRequestScope.problems(['games.json'], ['doe-arena', 'jane-arena'])[0] ?? '',
       /one game; this one changes doe-arena, jane-arena/,
     );
     assert.match(
-      pullRequestScope.problems(['games/doe-arena.json', 'statuses/playing.json'])[0] ?? '',
-      /statuses\/playing\.json is outside games\/doe-arena\.json/,
+      pullRequestScope.problems(['games.json', 'README.md'], ['doe-arena'])[0] ?? '',
+      /README\.md is outside games\.json/,
     );
-    assert.equal(pullRequestScope.subjectOf(['scripts/check.ts', 'games/doe-arena.json']), null);
+    assert.equal(
+      pullRequestScope.subjectOf(['scripts/check.ts', 'games.json'], ['doe-arena']),
+      null,
+    );
+    assert.equal(pullRequestScope.subjectOf(['README.md'], ['doe-arena']), null);
   });
 
   it('A game pull request is titled add-game or update-game with its id', () => {

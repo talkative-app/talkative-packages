@@ -1,24 +1,23 @@
 import { EXAMPLE_PACKAGE } from './catalog-builder.ts';
-import { EXAMPLE_GAME } from './statuses-feed.ts';
 
 const TOOLING = ['.github/', 'schema/', 'scripts/', 'package.json', 'package-lock.json'];
-const GAME_FILE = /^games\/([^/]+)\.json$/;
+const GAMES_FILE = 'games.json';
 
 export type ScopedSubject = { kind: 'package' | 'game'; id: string };
 
 export class PullRequestScope {
-  subjectOf(changed: string[]): ScopedSubject | null {
+  subjectOf(changed: string[], games: string[] = []): ScopedSubject | null {
     const [pack] = this.#packages(changed);
     if (pack !== undefined) return { kind: 'package', id: pack };
-    const [game] = this.#games(changed);
+    const [game] = this.#games(changed, games);
 
     return game === undefined ? null : { kind: 'game', id: game };
   }
 
-  problems(changed: string[]): string[] {
+  problems(changed: string[], games: string[] = []): string[] {
     return [
       ...this.#scoped(changed, 'package', this.#packages(changed), (id) => `packages/${id}/`),
-      ...this.#scoped(changed, 'game', this.#games(changed), (id) => `games/${id}.json`),
+      ...this.#scoped(changed, 'game', this.#games(changed, games), () => GAMES_FILE),
     ];
   }
 
@@ -48,14 +47,10 @@ export class PullRequestScope {
     return [...new Set(ids)].sort();
   }
 
-  #games(changed: string[]): string[] {
-    if (this.#touchesTooling(changed)) return [];
+  #games(changed: string[], games: string[]): string[] {
+    if (this.#touchesTooling(changed) || !changed.includes(GAMES_FILE)) return [];
 
-    const ids = changed
-      .flatMap((file) => GAME_FILE.exec(file)?.[1] ?? [])
-      .filter((id) => id !== EXAMPLE_GAME);
-
-    return [...new Set(ids)].sort();
+    return [...new Set(games)].sort();
   }
 
   #touchesTooling(changed: string[]): boolean {

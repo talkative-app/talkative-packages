@@ -1,7 +1,7 @@
 import { readdirSync } from 'node:fs';
 import path from 'node:path';
 
-import { StatusesFeed } from './lib/statuses-feed.ts';
+import { GamesList, type GameEntry } from './lib/games-list.ts';
 import { gitHistory } from './lib/git-history.ts';
 import { PackageChecker } from './lib/package-checker.ts';
 import { PackageRules } from './lib/package-rules.ts';
@@ -18,6 +18,9 @@ const base = process.env['BASE_REF'];
 const title = process.env['PR_TITLE'];
 const changed = base === undefined ? new Set<string>() : gitHistory.changedPackages(base);
 const checker = new PackageChecker(new PackageRules());
+const gamesList = new GamesList();
+const gamesAt = (ref: string): GameEntry[] =>
+  JSON.parse(gitHistory.fileAt(ref, 'games.json') ?? '[]');
 
 const packageReport = ids.map((id) => {
   const problems = checker.problems(path.join(root, id));
@@ -32,7 +35,7 @@ const packageReport = ids.map((id) => {
 
 const describe = ({ kind, id }: ScopedSubject, base: string): PullRequestSubject =>
   kind === 'game'
-    ? { kind, id, added: !gitHistory.existsAt(base, `games/${id}.json`) }
+    ? { kind, id, added: !gamesAt(base).some(({ name }) => gamesList.idOf(name) === id) }
     : {
         kind,
         id,
@@ -44,16 +47,20 @@ const pullRequestProblems = (): string[] => {
   if (base === undefined || title === undefined) return [];
 
   const files = gitHistory.changedFiles(base);
-  const scoped = pullRequestScope.subjectOf(files);
+  const games = gamesList.changed(gamesAt(base), gamesAt('HEAD'));
+  const scoped = pullRequestScope.subjectOf(files, games);
   const subject = scoped === null ? null : describe(scoped, base);
   const titleProblem = pullRequestTitle.problem(title.trim(), subject);
 
-  return [...pullRequestScope.problems(files), ...(titleProblem === null ? [] : [titleProblem])];
+  return [
+    ...pullRequestScope.problems(files, games),
+    ...(titleProblem === null ? [] : [titleProblem]),
+  ];
 };
 
 const report = [
   { id: 'repository layout', problems: repositoryLayout.problems(gitHistory.trackedFiles()) },
-  { id: 'statuses', problems: new StatusesFeed().problems() },
+  { id: 'games', problems: gamesList.problems() },
   ...(title === undefined ? [] : [{ id: 'pull request', problems: pullRequestProblems() }]),
   ...packageReport,
 ];
