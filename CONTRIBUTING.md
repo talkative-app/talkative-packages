@@ -27,9 +27,9 @@ for a fix, the minor or major number for something new.
 
 ## A game
 
-Copy `games/example.json` to `games/<name>.json`, set its `name` as the game's launcher shows it,
-list its process files in `processes` when no launcher finds it, and keep the rules you need. Open
-a pull request titled `add-game: <name>` (the file's name), and `update-game: <name>` for a change
+Add the game to `games.json` with its `name` as the game's launcher shows it, and its process files
+in `processes` when no launcher finds it. Open a pull request titled `add-game: <id>` (the name in
+lower case, other characters as `-`, `pubg-battlegrounds`), and `update-game: <id>` for a change
 later.
 
 ## Maintainers
@@ -54,7 +54,7 @@ The pull request title becomes the commit on `main`, and the check holds it to t
 
 A package pull request changes only `packages/<id>/`, one package at a time. Every file of a
 package lives in `packages/<id>/`; a file anywhere else outside the repository's own folders fails
-the check. A game pull request likewise changes only `games/<id>.json`, one game at a time.
+the check. A game pull request likewise changes only its game in `games.json`, one game at a time.
 
 ## Before you open the pull request
 

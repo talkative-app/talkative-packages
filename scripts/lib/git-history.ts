@@ -32,13 +32,11 @@ export class GitHistory {
     return this.#git(['ls-files']).split('\n').filter(Boolean);
   }
 
-  existsAt(ref: string, file: string): boolean {
+  fileAt(ref: string, file: string): string | null {
     try {
-      this.#git(['cat-file', '-e', `${ref}:${file}`]);
-
-      return true;
+      return this.#git(['show', `${ref}:${file}`]);
     } catch {
-      return false;
+      return null;
     }
   }
 

@@ -1,0 +1,17 @@
+[
+  { "name": "Genshin Impact", "processes": { "win32": ["GenshinImpact.exe", "YuanShen.exe"] } },
+  {
+    "name": "League of Legends",
+    "processes": {
+      "darwin": ["League of Legends", "LeagueClientUx", "LeagueClient"],
+      "win32": ["League of Legends.exe", "LeagueClientUx.exe", "LeagueClient.exe"]
+    }
+  },
+  {
+    "name": "Minecraft",
+    "processes": { "win32": ["Minecraft.Windows.exe", "MinecraftLauncher.exe", "Minecraft.exe"] }
+  },
+  { "name": "PUBG: Battlegrounds", "processes": { "win32": ["TslGame.exe"] } },
+  { "name": "R.E.P.O.", "processes": { "win32": ["REPO.exe"] } },
+  { "name": "VALORANT", "processes": { "win32": ["VALORANT-Win64-Shipping.exe", "VALORANT.exe"] } }
+]

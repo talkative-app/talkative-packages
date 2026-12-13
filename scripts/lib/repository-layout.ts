@@ -5,14 +5,13 @@ const ROOT_ENTRIES = new Set([
   'CONTRIBUTING.md',
   'GUIDE.md',
   'README.md',
-  'games',
+  'games.json',
   'not-games.json',
   'package-lock.json',
   'package.json',
   'packages',
   'schema',
   'scripts',
-  'statuses',
 ]);
 
 export class RepositoryLayout {

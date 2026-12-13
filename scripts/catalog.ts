@@ -2,7 +2,7 @@ import { cpSync, mkdirSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 
 import { CatalogBuilder } from './lib/catalog-builder.ts';
-import { StatusesFeed } from './lib/statuses-feed.ts';
+import { GamesList } from './lib/games-list.ts';
 import { gitHistory } from './lib/git-history.ts';
 
 const root = path.resolve(import.meta.dirname, '..');
@@ -31,7 +31,7 @@ const catalog = builder.build({
   folders,
 });
 writeFileSync(path.join(dist, 'catalog.json'), `${JSON.stringify(catalog, null, 2)}\n`);
-const statuses = new StatusesFeed().build();
-writeFileSync(path.join(dist, 'statuses.json'), `${JSON.stringify(statuses, null, 2)}\n`);
-console.log(`statuses.json lists ${String(statuses.games.length)} games`);
+const games = new GamesList().build();
+writeFileSync(path.join(dist, 'games.json'), `${JSON.stringify(games, null, 2)}\n`);
+console.log(`games.json lists ${String(games.games.length)} games`);
 console.log(`catalog.json lists ${String(folders.length)} packages under ${base}`);
