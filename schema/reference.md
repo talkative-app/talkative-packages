@@ -235,6 +235,7 @@ Replace one as `svg.tabler-icon-microphone > * { display: none }` with a backgro
 | `phone-x` | `svg.tabler-icon-phone-x` |
 | `photo` | `svg.tabler-icon-photo` |
 | `photo-plus` | `svg.tabler-icon-photo-plus` |
+| `photo-up` | `svg.tabler-icon-photo-up` |
 | `pin` | `svg.tabler-icon-pin` |
 | `pinned-off` | `svg.tabler-icon-pinned-off` |
 | `player-pause-filled` | `svg.tabler-icon-player-pause-filled` |

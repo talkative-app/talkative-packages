@@ -898,6 +898,10 @@
       "selector": "svg.tabler-icon-photo-plus"
     },
     {
+      "name": "photo-up",
+      "selector": "svg.tabler-icon-photo-up"
+    },
+    {
       "name": "pin",
       "selector": "svg.tabler-icon-pin"
     },
